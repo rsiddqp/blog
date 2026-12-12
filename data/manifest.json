@@ -1,9 +1,23 @@
 {
   "folderId": "1WWLRe2ZOB0Q_giW_JKQkyHbQUpF9gU31",
   "rendererVersion": "1",
-  "signature": "9fdf77deac0e02571ad56e4f128d11bc58d7aec674de24620826e8378c24771c",
-  "pagesSig": "a0104a0c520b5fa17c78b79b76dd0398a1052a7b7833f8022f0176a63352a0db",
+  "signature": "00777057c0295e7c29ae8533aab55a9635e1a84fd61f366b36f8fc97e782028d",
+  "pagesSig": "4d7a819f50991a6698dc5e848621109fecad1ac646942d98e259ef4608534648",
   "posts": {
+    "13mp_wDaD8BgRYPYM70pCrMd818H9VrWl3DM31r099Ck": {
+      "id": "13mp_wDaD8BgRYPYM70pCrMd818H9VrWl3DM31r099Ck",
+      "slug": "untitled-document",
+      "title": "Untitled document",
+      "published": "2026-12-12T23:37:30.000Z",
+      "updated": "2026-12-12T23:37:40.000Z",
+      "excerpt": "",
+      "plain": "",
+      "minutes": 1,
+      "thumbnail": "",
+      "html": "",
+      "imageHashes": [],
+      "mediaPaths": []
+    },
     "1mUvWoRct6uLjRe-NNsTDQiMRLLNOw1GWFld0SooBN5o": {
       "id": "1mUvWoRct6uLjRe-NNsTDQiMRLLNOw1GWFld0SooBN5o",
       "slug": "the-compendium",
