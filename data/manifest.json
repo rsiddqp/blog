@@ -1,22 +1,26 @@
 {
   "folderId": "1WWLRe2ZOB0Q_giW_JKQkyHbQUpF9gU31",
   "rendererVersion": "1",
-  "signature": "e1d4104caa6ab5300bbfb451716c4f73635be64125a29a58f3ecfb731b66d44f",
-  "pagesSig": "745b8b7a43cae6427d07e901221603ba5c96677fefeec6613a744709e1c43a65",
+  "signature": "9fdf77deac0e02571ad56e4f128d11bc58d7aec674de24620826e8378c24771c",
+  "pagesSig": "a0104a0c520b5fa17c78b79b76dd0398a1052a7b7833f8022f0176a63352a0db",
   "posts": {
-    "18muxZJ2BEszw6sJ5bheuY-WaWZVkzraL786qCpId2gI": {
-      "id": "18muxZJ2BEszw6sJ5bheuY-WaWZVkzraL786qCpId2gI",
-      "slug": "the-first-one",
-      "title": "The First One",
-      "published": "2026-12-12T04:54:01.000Z",
-      "updated": "2026-12-12T04:54:39.000Z",
-      "excerpt": "This is the first title test.",
-      "plain": "This is the first title test.",
+    "1mUvWoRct6uLjRe-NNsTDQiMRLLNOw1GWFld0SooBN5o": {
+      "id": "1mUvWoRct6uLjRe-NNsTDQiMRLLNOw1GWFld0SooBN5o",
+      "slug": "the-compendium",
+      "title": "The compendium",
+      "published": "2026-12-12T05:13:28.000Z",
+      "updated": "2026-12-12T05:13:46.000Z",
+      "excerpt": "The parables of the first and last define how we see reality, we start and then we decide on an end, in each case, we have a starting point and a conclusion or the finish line…",
+      "plain": "The parables of the first and last define how we see reality, we start and then we decide on an end, in each case, we have a starting point and a conclusion or the finish line. This confines us to the boundaries of understanding, which essentially applies and indicates limited timed events. Overlapping of timed events, creating the infinite parables of time loop events and forming an undecipherable reality. \n\nHowever, the concept of time is treated differently and understood across dimensional planes, theoretically we can deduce the same factor, unfortunately impossible to perceive it or even comprehend. But 4th dimension onwards, the trajectory of time is not linear or more centric.",
       "minutes": 1,
-      "thumbnail": "",
-      "html": "<p>This is the first title test.</p>",
-      "imageHashes": [],
-      "mediaPaths": []
+      "thumbnail": "media/1mUvWoRct6uLjRe-NNsTDQiMRLLNOw1GWFld0SooBN5o/ebfb3a4c88aac340.png",
+      "html": "<figure><img src=\"media/1mUvWoRct6uLjRe-NNsTDQiMRLLNOw1GWFld0SooBN5o/ebfb3a4c88aac340.png\" alt=\"\" loading=\"lazy\"></figure>\n<p>The parables of the first and last define how we see reality, we start and then we decide on an end, in each case, we have a starting point and a conclusion or the finish line. This confines us to the boundaries of understanding, which essentially applies and indicates limited timed events. Overlapping of timed events, creating the infinite parables of time loop events and forming an undecipherable reality. </p>\n<p>However, the concept of time is treated differently and understood across dimensional planes, theoretically we can deduce the same factor, unfortunately impossible to perceive it or even comprehend. But 4th dimension onwards, the trajectory of time is not linear or more centric. </p>",
+      "imageHashes": [
+        "ebfb3a4c88aac340c25d42a6a3f557d3970a974ad7e1e559a0a26cf7aad8aa19"
+      ],
+      "mediaPaths": [
+        "media/1mUvWoRct6uLjRe-NNsTDQiMRLLNOw1GWFld0SooBN5o/ebfb3a4c88aac340.png"
+      ]
     }
   },
   "redirects": {}
