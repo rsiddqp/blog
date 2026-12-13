@@ -1,7 +1,47 @@
 {
-  "folderId": "sample",
-  "signature": "",
-  "pagesSig": "",
-  "posts": {},
-  "redirects": {}
+  "folderId": "1WWLRe2ZOB0Q_giW_JKQkyHbQUpF9gU31",
+  "rendererVersion": "2",
+  "signature": "3a07f4f31ae5285027cc4ac2bbfbd4c830e0dbceb8f999d4de2aac6ae6a2b750",
+  "pagesSig": "e74e28e5a4d32d8add09e8e36f7992e9c5bbd4d59ef4253df1693b1cf64411e3",
+  "posts": {
+    "13mp_wDaD8BgRYPYM70pCrMd818H9VrWl3DM31r099Ck": {
+      "id": "13mp_wDaD8BgRYPYM70pCrMd818H9VrWl3DM31r099Ck",
+      "slug": "ready-player-manufacture",
+      "title": "Ready Player Manufacture",
+      "published": "2026-12-12T23:37:30.000Z",
+      "updated": "2026-12-13T01:01:10.000Z",
+      "excerpt": "What will the next major technology trend be? Two words: Augmented Reality. I wrote a post back in 2019 describing how the future of tech would emerge in the form of AR/VR and by…",
+      "plain": "What will the next major technology trend be?\n\nTwo words: Augmented Reality.\n\nI wrote a post back in 2019 describing how the future of tech would emerge in the form of AR/VR and by 2026 we would be ready for the next stage of evolution in smart devices. I turned out to be partially right, I did not take into account the many variables that could halt the underlying physical development progress such as covid, prolonged wars, chip manufacturing bottle neck, tension over who controls chip manufacturing. All this led to a massive setback and down right halt in hardware development or at least the distribution of it, it's like the patties were ready but we couldn't get the buns ready in time to distribute the burger, the bakery is too busy fighting industrial setbacks while the patties are still being served in old sandwich bread. \n\nSeven years later, we now have an algorithm that tailors responses to our individual preferences. With a well-formulated prompt, users can obtain an answer instantly, representing an entirely new paradigm in search. Traditional Google search-result pages have become largely irrelevant; the primary focus is now the AI-generated summary responding directly to the query. Only when no summary is available do users typically scroll through the results and explore individual links.\n\nAttention is now highly concentrated, with the system presenting a synthesized outcome rather than requiring users to select and evaluate responses independently. Although the technology is not yet perfect, it generally aims to provide sincere and useful answers. The concept is compelling, clearly valuable, and worth continuing to develop.\n\nHow does AR/VR integrate with AI? AI could serve as the ideal software foundation for peripherals such as AR/VR glasses. When combined with on-demand content generation, procedural augmentation, and edge computing, it could unlock significant possibilities in the virtual era by refining the purpose and potential of software capabilities.\n\nThe current AI-driven software ecosystem often treats universal devices as platforms for increasingly sophisticated applications, often confined to tasks such as improving email. However, a broader vision would integrate the entire operating system with ethically designed, packaged prompts that activate when the device is first initialized and gradually as per user requirements avoiding the influx of bloat. These prompts could progressively develop a user profile and generate a highly personalized experience from the outset.\n\nThis approach could deliver a powerful personal assistant directly through the device, supported by robust encryption protocols whose data is decrypted locally for each user. Such an architecture would provide greater assurance regarding privacy and security.",
+      "minutes": 2,
+      "thumbnail": "media/13mp_wDaD8BgRYPYM70pCrMd818H9VrWl3DM31r099Ck/12435a9864da766c.png",
+      "html": "<p>What will the next major technology trend be?</p>\n<figure><img src=\"media/13mp_wDaD8BgRYPYM70pCrMd818H9VrWl3DM31r099Ck/12435a9864da766c.png\" alt=\"\" loading=\"lazy\"></figure>\n<p>Two words: <strong>Augmented Reality</strong>.</p>\n<p>I wrote a post back in 2019 describing how the future of tech would emerge in the form of AR/VR and by 2026 we would be ready for the next stage of evolution in smart devices. I turned out to be partially right, I did not take into account the many variables that could halt the underlying physical development progress such as covid, prolonged wars, chip manufacturing bottle neck, tension over who controls chip manufacturing. All this led to a massive setback and down right halt in hardware development or at least the distribution of it, it's like the patties were ready but we couldn't get the buns ready in time to distribute the burger, the bakery is too busy fighting industrial setbacks while the patties are still being served in old sandwich bread. </p>\n<p>Seven years later, we now have an algorithm that tailors responses to our individual preferences. With a well-formulated prompt, users can obtain an answer instantly, representing an entirely new paradigm in search. Traditional Google search-result pages have become largely irrelevant; the primary focus is now the AI-generated summary responding directly to the query. Only when no summary is available do users typically scroll through the results and explore individual links.</p>\n<p>Attention is now highly concentrated, with the system presenting a synthesized outcome rather than requiring users to select and evaluate responses independently. Although the technology is not yet perfect, it generally aims to provide sincere and useful answers. The concept is compelling, clearly valuable, and worth continuing to develop.</p>\n<p>How does AR/VR integrate with AI? AI could serve as the ideal software foundation for peripherals such as AR/VR glasses. When combined with on-demand content generation, procedural augmentation, and edge computing, it could unlock significant possibilities in the virtual era by refining the purpose and potential of software capabilities.</p>\n<p>The current AI-driven software ecosystem often treats universal devices as platforms for increasingly sophisticated applications, often confined to tasks such as improving email. However, a broader vision would integrate the entire operating system with ethically designed, packaged prompts that activate when the device is first initialized and gradually as per user requirements avoiding the influx of bloat. These prompts could progressively develop a user profile and generate a highly personalized experience from the outset.</p>\n<p>This approach could deliver a powerful personal assistant directly through the device, supported by robust encryption protocols whose data is decrypted locally for each user. Such an architecture would provide greater assurance regarding privacy and security.</p>",
+      "imageHashes": [
+        "12435a9864da766c34b3d738832cab3775c9197833520c2d6a1a771022712b88"
+      ],
+      "mediaPaths": [
+        "media/13mp_wDaD8BgRYPYM70pCrMd818H9VrWl3DM31r099Ck/12435a9864da766c.png"
+      ]
+    },
+    "1mUvWoRct6uLjRe-NNsTDQiMRLLNOw1GWFld0SooBN5o": {
+      "id": "1mUvWoRct6uLjRe-NNsTDQiMRLLNOw1GWFld0SooBN5o",
+      "slug": "the-compendium",
+      "title": "The compendium",
+      "published": "2026-12-12T05:13:28.000Z",
+      "updated": "2026-12-12T05:13:46.000Z",
+      "excerpt": "The parables of the first and last define how we see reality, we start and then we decide on an end, in each case, we have a starting point and a conclusion or the finish line…",
+      "plain": "The parables of the first and last define how we see reality, we start and then we decide on an end, in each case, we have a starting point and a conclusion or the finish line. This confines us to the boundaries of understanding, which essentially applies and indicates limited timed events. Overlapping of timed events, creating the infinite parables of time loop events and forming an undecipherable reality. \n\nHowever, the concept of time is treated differently and understood across dimensional planes, theoretically we can deduce the same factor, unfortunately impossible to perceive it or even comprehend. But 4th dimension onwards, the trajectory of time is not linear or more centric.",
+      "minutes": 1,
+      "thumbnail": "media/1mUvWoRct6uLjRe-NNsTDQiMRLLNOw1GWFld0SooBN5o/ebfb3a4c88aac340.png",
+      "html": "<figure><img src=\"media/1mUvWoRct6uLjRe-NNsTDQiMRLLNOw1GWFld0SooBN5o/ebfb3a4c88aac340.png\" alt=\"\" loading=\"lazy\"></figure>\n<p>The parables of the first and last define how we see reality, we start and then we decide on an end, in each case, we have a starting point and a conclusion or the finish line. This confines us to the boundaries of understanding, which essentially applies and indicates limited timed events. Overlapping of timed events, creating the infinite parables of time loop events and forming an undecipherable reality. </p>\n<p>However, the concept of time is treated differently and understood across dimensional planes, theoretically we can deduce the same factor, unfortunately impossible to perceive it or even comprehend. But 4th dimension onwards, the trajectory of time is not linear or more centric. </p>",
+      "imageHashes": [
+        "ebfb3a4c88aac340c25d42a6a3f557d3970a974ad7e1e559a0a26cf7aad8aa19"
+      ],
+      "mediaPaths": [
+        "media/1mUvWoRct6uLjRe-NNsTDQiMRLLNOw1GWFld0SooBN5o/ebfb3a4c88aac340.png"
+      ]
+    }
+  },
+  "redirects": {
+    "untitled-document": "ready-player-manufacture"
+  }
 }
