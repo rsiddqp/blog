@@ -320,7 +320,7 @@ assert.strictEqual(pureFailures.length, 0, 'Pure tests failed:\n' + pureFailures
 console.log('PASS: Util.gs runPureTests()');
 
 // 2. Verify static assets referenced by Render.gs exist on disk
-['css/site.css', 'js/site.js', 'favicon.svg', '.nojekyll', 'data/site.json', 'data/manifest.json'].forEach(function (rel) {
+['css/site.css', 'js/site.js', 'favicon.svg', '.nojekyll', 'data/site.json', 'data/manifest.json', 'api/voice.js', 'server.js', 'vercel.json', '.env.example', '.gitignore'].forEach(function (rel) {
   assert.ok(fs.existsSync(path.join(rootDir, rel)), 'Missing expected asset: ' + rel);
 });
 console.log('PASS: Static assets present');
@@ -475,3 +475,104 @@ syncCtx.sync();
 assert.ok(!repo.files['posts/second-post/index.html'], 'Deleted doc page removed');
 assert.ok(repo.files['css/site.css'], 'Unmanaged site CSS preserved');
 console.log('PASS: Deleted doc removed without touching site assets');
+
+// 4. Test Top Dawg voice API handler & server helpers
+var voiceMod = require(path.join(rootDir, 'api/voice.js'));
+var serverMod = require(path.join(rootDir, 'server.js'));
+
+assert.strictEqual(voiceMod.DEFAULT_VOICE_ID, 'PGLYevK2rmO3PkjQJZ8N', 'Default voice ID matches Top Dawg');
+assert.ok(voiceMod.TOP_DAWG_SYSTEM_PROMPT.indexOf('Top Dawg') !== -1, 'System prompt uses Top Dawg persona');
+assert.strictEqual(serverMod.isBlockedPath('.env'), true, 'Blocks .env from static serving');
+assert.strictEqual(serverMod.isBlockedPath('api/voice.js'), true, 'Blocks api/ from static serving');
+assert.strictEqual(serverMod.isBlockedPath('css/site.css'), false, 'Allows css/site.css');
+
+var parsedEnv = serverMod.parseEnvContent('# comment\nOPENAI_API_KEY="sk-test"\nELEVENLABS_API_KEY=el-test\n');
+assert.strictEqual(parsedEnv.OPENAI_API_KEY, 'sk-test');
+assert.strictEqual(parsedEnv.ELEVENLABS_API_KEY, 'el-test');
+
+var longText = new Array(200).join('This sentence is a test critique. ');
+var clamped = voiceMod.clampScriptForTts(longText);
+assert.ok(clamped.length <= 4500, 'Clamped TTS script stays within 5-minute char cap');
+assert.ok(clamped.endsWith('.'), 'Clamped script ends cleanly at sentence boundary');
+
+function makeMockRes() {
+  var headers = {};
+  return {
+    statusCode: 0,
+    headers: headers,
+    body: null,
+    setHeader: function (k, v) { headers[k.toLowerCase()] = v; },
+    end: function (chunk) { this.body = chunk; }
+  };
+}
+
+(async function runVoiceTests() {
+  var calls = [];
+  var handler = voiceMod.createVoiceHandler({
+    env: {
+      OPENAI_API_KEY: 'test-openai',
+      ELEVENLABS_API_KEY: 'test-eleven',
+      ELEVENLABS_VOICE_ID: 'PGLYevK2rmO3PkjQJZ8N'
+    },
+    fetch: async function (url, opts) {
+      calls.push({ url: url, opts: opts });
+      if (url === 'https://api.openai.com/v1/chat/completions') {
+        return {
+          ok: true,
+          status: 200,
+          json: async function () {
+            return {
+              choices: [{ message: { content: 'Yo, Top Dawg here. You wrote a lot of words to say drink water. Verdict: hydrated but humbled.' } }]
+            };
+          }
+        };
+      }
+      if (url === 'https://api.elevenlabs.io/v1/text-to-speech/PGLYevK2rmO3PkjQJZ8N') {
+        return {
+          ok: true,
+          status: 200,
+          arrayBuffer: async function () {
+            return Uint8Array.from([73, 68, 51, 3]).buffer;
+          }
+        };
+      }
+      throw new Error('Unexpected URL: ' + url);
+    }
+  });
+
+  // OPTIONS preflight with multi-origin allowlist
+  var corsHandler = voiceMod.createVoiceHandler({
+    env: { ALLOWED_ORIGIN: 'https://rsiddqp.github.io,http://localhost:3000' },
+    fetch: async function () {}
+  });
+  var corsRes = makeMockRes();
+  await corsHandler({ method: 'OPTIONS', headers: { origin: 'https://rsiddqp.github.io' } }, corsRes);
+  assert.strictEqual(corsRes.statusCode, 204, 'OPTIONS returns 204');
+  assert.strictEqual(corsRes.headers['access-control-allow-origin'], 'https://rsiddqp.github.io', 'Reflects allowed origin');
+
+  // Missing keys
+  var noKeyHandler = voiceMod.createVoiceHandler({ env: {}, fetch: async function () {} });
+  var noKeyRes = makeMockRes();
+  await noKeyHandler({ method: 'POST', body: { title: 'T', content: 'C' } }, noKeyRes);
+  assert.strictEqual(noKeyRes.statusCode, 500, 'Missing API keys returns 500');
+
+  // Successful OpenAI -> ElevenLabs flow
+  var okRes = makeMockRes();
+  await handler({
+    method: 'POST',
+    body: { title: 'Hydration', content: 'Drinking water helps focus and energy.' }
+  }, okRes);
+
+  assert.strictEqual(okRes.statusCode, 200, 'Voice endpoint returns 200');
+  assert.strictEqual(okRes.headers['content-type'], 'audio/mpeg', 'Returns audio/mpeg');
+  assert.ok(Buffer.isBuffer(okRes.body) && okRes.body.length === 4, 'Returns audio buffer');
+  assert.strictEqual(calls.length, 2, 'Makes OpenAI and ElevenLabs calls');
+  assert.strictEqual(calls[1].opts.headers['xi-api-key'], 'test-eleven', 'Passes ElevenLabs API key');
+  var ttsPayload = JSON.parse(calls[1].opts.body);
+  assert.ok(ttsPayload.text.indexOf('Top Dawg') !== -1, 'Passes OpenAI critique text to ElevenLabs');
+
+  console.log('PASS: Top Dawg OpenAI -> ElevenLabs voice pipeline & server security');
+})().catch(function (err) {
+  console.error(err);
+  process.exit(1);
+});

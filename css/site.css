@@ -372,6 +372,106 @@ main {
   margin: 0 0 0.85rem;
 }
 
+.voice-wrap {
+  margin-top: 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+  font-family: var(--font-ui);
+}
+
+.voice-btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 0.85rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  font-family: var(--font-ui);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+}
+
+.voice-btn:hover,
+.voice-btn:focus-visible {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.voice-btn[data-state="playing"] {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.voice-btn:disabled {
+  opacity: 0.75;
+  cursor: wait;
+}
+
+.voice-icon {
+  position: relative;
+  width: 0.85rem;
+  height: 0.85rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.voice-btn[data-state="idle"] .voice-icon::before,
+.voice-btn[data-state="paused"] .voice-icon::before {
+  content: '';
+  display: block;
+  width: 0;
+  height: 0;
+  margin-left: 2px;
+  border-style: solid;
+  border-width: 0.28rem 0 0.28rem 0.48rem;
+  border-color: transparent transparent transparent currentColor;
+}
+
+.voice-btn[data-state="loading"] .voice-icon::before {
+  content: '';
+  display: block;
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 50%;
+  border: 2px solid var(--line);
+  border-top-color: currentColor;
+  animation: voice-spin 0.75s linear infinite;
+}
+
+.voice-btn[data-state="playing"] .voice-icon::before,
+.voice-btn[data-state="playing"] .voice-icon::after {
+  content: '';
+  display: block;
+  width: 2.5px;
+  height: 0.65rem;
+  background: currentColor;
+  border-radius: 1px;
+}
+
+.voice-btn[data-state="playing"] .voice-icon {
+  gap: 2.5px;
+}
+
+.voice-status {
+  font-size: 0.8125rem;
+  color: var(--accent);
+}
+
+@keyframes voice-spin {
+  to { transform: rotate(360deg); }
+}
+
 .toc {
   margin: 0 0 2.25rem;
   padding: 1rem 1.25rem;

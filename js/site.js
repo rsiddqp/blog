@@ -214,11 +214,124 @@
     update();
   }
 
+  function initVoicePlayer() {
+    var wrap = document.querySelector('[data-voice-player]');
+    if (!wrap) return;
+    var btn = wrap.querySelector('[data-voice-btn]');
+    var labelEl = wrap.querySelector('.voice-label');
+    var statusEl = wrap.querySelector('[data-voice-status]');
+    if (!btn || !labelEl) return;
+
+    var endpoint = wrap.getAttribute('data-voice-api') || '/api/voice';
+    var audio = null;
+    var audioUrl = null;
+    var state = 'idle';
+
+    function setState(next, text) {
+      state = next;
+      btn.setAttribute('data-state', next);
+      btn.disabled = next === 'loading';
+      labelEl.textContent = text;
+      if (next === 'playing') {
+        btn.setAttribute('aria-label', 'Pause Top Dawg critique');
+      } else if (next === 'loading') {
+        btn.setAttribute('aria-label', 'Generating Top Dawg critique');
+      } else {
+        btn.setAttribute('aria-label', 'Listen to Top Dawg critique');
+      }
+    }
+
+    function showError(msg) {
+      if (!statusEl) return;
+      if (!msg) {
+        statusEl.textContent = '';
+        statusEl.hidden = true;
+        return;
+      }
+      statusEl.textContent = msg;
+      statusEl.hidden = false;
+    }
+
+    btn.addEventListener('click', function () {
+      if (state === 'loading') return;
+      showError('');
+
+      if (state === 'playing' && audio) {
+        audio.pause();
+        setState('paused', 'Resume · Top Dawg');
+        return;
+      }
+
+      if (state === 'paused' && audio) {
+        audio.play().then(function () {
+          setState('playing', 'Pause');
+        }).catch(function () {
+          setState('idle', 'Listen · Top Dawg');
+          showError('Could not play audio.');
+        });
+        return;
+      }
+
+      if (state === 'idle' && audio && audioUrl) {
+        audio.currentTime = 0;
+        audio.play().then(function () {
+          setState('playing', 'Pause');
+        }).catch(function () {
+          showError('Could not play audio.');
+        });
+        return;
+      }
+
+      var titleEl = document.querySelector('.article-head h1');
+      var contentEl = document.querySelector('.content');
+      var title = titleEl ? (titleEl.textContent || '').trim() : document.title;
+      var content = contentEl ? ((contentEl.innerText || contentEl.textContent) || '').trim() : '';
+
+      if (!content) {
+        showError('No article text found.');
+        return;
+      }
+
+      setState('loading', 'Generating…');
+
+      fetch(endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ title: title, content: content })
+      }).then(function (res) {
+        if (!res.ok) {
+          return res.json().catch(function () { return {}; }).then(function (err) {
+            throw new Error(err.error || ('Request failed (' + res.status + ')'));
+          });
+        }
+        return res.blob();
+      }).then(function (blob) {
+        if (audioUrl) URL.revokeObjectURL(audioUrl);
+        audioUrl = URL.createObjectURL(blob);
+        audio = new Audio(audioUrl);
+        audio.addEventListener('ended', function () {
+          setState('idle', 'Listen · Top Dawg');
+        });
+        audio.addEventListener('error', function () {
+          setState('idle', 'Listen · Top Dawg');
+          showError('Audio playback failed.');
+        });
+        return audio.play().then(function () {
+          setState('playing', 'Pause');
+        });
+      }).catch(function (err) {
+        setState('idle', 'Listen · Top Dawg');
+        showError(err && err.message ? err.message : 'Could not generate voice note.');
+      });
+    });
+  }
+
   initControls();
   if (document.body.getAttribute('data-page') === 'home') {
     initSearch();
   } else if (document.body.getAttribute('data-page') === 'article') {
     initToc();
     initProgress();
+    initVoicePlayer();
   }
 })();

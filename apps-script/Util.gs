@@ -139,7 +139,8 @@ function normalizeSite(config) {
     author: String(config.author || '').trim(),
     url: String(config.url || '').trim().replace(/\/+$/, ''),
     timeZone: String(config.timeZone || 'UTC').trim() || 'UTC',
-    lang: String(config.lang || 'en').trim() || 'en'
+    lang: String(config.lang || 'en').trim() || 'en',
+    voiceApiUrl: String(config.voiceApiUrl || '').trim().replace(/\/+$/, '')
   };
 }
 
@@ -493,9 +494,10 @@ function runPureTests() {
   eq(bad, true, 'reject bad manifest');
   eq(readManifest('').folderId, '', 'empty manifest');
 
-  var site = normalizeSite({ title: 'Field Notes', url: 'https://example.com/blog/', timeZone: 'UTC', description: 'Notes.' });
+  var site = normalizeSite({ title: 'Field Notes', url: 'https://example.com/blog/', timeZone: 'UTC', description: 'Notes.', voiceApiUrl: 'https://voice.example.com/api/voice/' });
   eq(absUrl(site, ''), 'https://example.com/blog/', 'absolute home');
   eq(absUrl(site, 'posts/fish/'), 'https://example.com/blog/posts/fish/', 'absolute post');
+  eq(site.voiceApiUrl, 'https://voice.example.com/api/voice', 'voiceApiUrl trims trailing slash');
 
   var evil = presentPost({
     slug: 'fish',
@@ -515,6 +517,8 @@ function runPureTests() {
   eq(page.indexOf('src="../../media/fish/a.jpg"') !== -1, true, 'image path rewritten');
   eq(page.indexOf('Newer &amp; Next') !== -1, true, 'pager escaped');
   eq(page.indexOf('</script><script>') === -1, true, 'json island cannot break out');
+  eq(page.indexOf('data-voice-player') !== -1, true, 'voice player rendered on article');
+  eq(page.indexOf('data-voice-api="https://voice.example.com/api/voice"') !== -1, true, 'voice api url set on article');
 
   var home = renderHome(site, [evil], { notice: 'Preview only' });
   eq(home.indexOf('Preview only') !== -1, true, 'sample notice');

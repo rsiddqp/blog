@@ -1,7 +1,7 @@
 // Page chrome for the static site.
 // Bump RENDERER_VERSION when this markup changes so the next sync republishes pages.
 
-var RENDERER_VERSION = '1';
+var RENDERER_VERSION = '2';
 
 function themeBootScript() {
   return "(function(){try{var t=localStorage.getItem('blog-theme');var f=localStorage.getItem('blog-font');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);if(f)document.documentElement.setAttribute('data-font',f);}catch(e){}})();";
@@ -158,6 +158,17 @@ function renderArticle(site, post, newer, older) {
     pager += '</nav>';
   }
 
+  var voiceApi = site.voiceApiUrl ? ' data-voice-api="' + escapeHtml(site.voiceApiUrl) + '"' : '';
+  var voicePlayer = [
+    '<div class="voice-wrap" data-voice-player' + voiceApi + '>',
+    '<button type="button" class="voice-btn" data-voice-btn data-state="idle" aria-label="Listen to Top Dawg critique">',
+    '<span class="voice-icon" aria-hidden="true"></span>',
+    '<span class="voice-label">Listen · Top Dawg</span>',
+    '</button>',
+    '<span class="voice-status" data-voice-status role="status" aria-live="polite" hidden></span>',
+    '</div>'
+  ].join('');
+
   var main = [
     '<main class="article-wrap" id="content" tabindex="-1">',
     '<p class="back"><a href="../../">All articles</a></p>',
@@ -165,6 +176,7 @@ function renderArticle(site, post, newer, older) {
     '<header class="article-head">',
     '<h1>' + escapeHtml(post.title) + '</h1>',
     meta,
+    voicePlayer,
     '</header>',
     '<nav class="toc" id="toc" hidden aria-label="Contents"><p class="toc-label">Contents</p></nav>',
     '<div class="content">',
