@@ -5,5 +5,5 @@
   "url": "https://rsiddqp.github.io/blog/",
   "timeZone": "UTC",
   "lang": "en",
-  "voiceApiUrl": "https://blog-lemon-one-78.vercel.app/"
+  "voiceApiUrl": "https://blog-lemon-one-78.vercel.app/api/voice"
 }

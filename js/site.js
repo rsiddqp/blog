@@ -222,7 +222,19 @@
     var statusEl = wrap.querySelector('[data-voice-status]');
     if (!btn || !labelEl) return;
 
-    var endpoint = wrap.getAttribute('data-voice-api') || '/api/voice';
+    var rawEndpoint = wrap.getAttribute('data-voice-api') || '';
+    var endpoint = '/api/voice';
+    if (rawEndpoint) {
+      try {
+        var parsed = new URL(rawEndpoint, window.location.href);
+        if (!parsed.pathname || parsed.pathname === '/') {
+          parsed.pathname = '/api/voice';
+        }
+        endpoint = parsed.toString();
+      } catch (e) {
+        endpoint = rawEndpoint;
+      }
+    }
     var audio = null;
     var audioUrl = null;
     var state = 'idle';
